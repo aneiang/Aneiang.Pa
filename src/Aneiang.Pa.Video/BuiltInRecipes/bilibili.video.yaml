@@ -1,0 +1,26 @@
+name: BiliBili.Video
+category: BiliBili
+display_name: B站视频下载
+
+info:
+  url: https://api.bilibili.com/x/web-interface/view?bvid={bvid}
+  headers:
+    Referer: https://www.bilibili.com
+
+parse:
+  title: $.data.title
+  thumbnail: $.data.pic
+  duration: $.data.duration
+  cid: $.data.cid
+
+stream:
+  url: https://api.bilibili.com/x/player/playurl?bvid={bvid}&cid={cid}&qn=80&fnval=1&fnver=0&fourk=1
+  download_url: $.data.durl[0].url
+  parse:
+    quality: $.data.quality
+    format: $.data.format
+
+download:
+  output_dir: ./downloads
+  file_name: "{title}.mp4"
+  resume: true

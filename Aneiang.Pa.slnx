@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Aneiang.Pa.Abstractions/Aneiang.Pa.Abstractions.csproj" />
+    <Project Path="src/Aneiang.Pa.Video/Aneiang.Pa.Video.csproj" />
     <Project Path="src/Aneiang.Pa/Aneiang.Pa.csproj" />
     <Project Path="src/Aneiang.Pa.AspNetCore/Aneiang.Pa.AspNetCore.csproj" />
     <Project Path="src/Aneiang.Pa.Client/Aneiang.Pa.Client.csproj" />
@@ -10,6 +11,7 @@
     <Project Path="samples/02-custom-recipe/CustomRecipe.csproj" />
     <Project Path="samples/03-asp-net-core/PaWeb.csproj" />
     <Project Path="samples/04-douyin-demo/DouYinDemo.csproj" />
+    <Project Path="samples/06-video-demo/VideoDemo.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Aneiang.Pa.Tests/Aneiang.Pa.Tests.csproj" />

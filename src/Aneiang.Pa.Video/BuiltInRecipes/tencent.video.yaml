@@ -1,0 +1,24 @@
+name: Tencent.Video
+category: Tencent
+display_name: 腾讯视频
+
+info:
+  url: https://vv.video.qq.com/getinfo?vids={vid}&platform=101001&charge=0&otype=json
+  headers:
+    Referer: https://v.qq.com
+
+parse:
+  title: $.vl.vi[0].ti
+  duration: $.vl.vi[0].td
+  base_url: $.vl.vi[0].ul.ui[0].url
+  fn: $.vl.vi[0].fn
+  fvkey: $.vl.vi[0].fvkey
+
+stream:
+  # 腾讯视频只需一次 API，download_url 从 parse 字段拼接
+  download_url_template: "{base_url}{fn}?vkey={fvkey}"
+
+download:
+  output_dir: ./downloads
+  file_name: "{title}.mp4"
+  resume: true
