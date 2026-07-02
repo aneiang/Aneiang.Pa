@@ -369,3 +369,4 @@ MigrationBackup/
 FodyWeavers.xsd
 /Aneiang.Pa.WebSite
 scripts/publish.bat
+/samples/06-video-demo/downloads
