@@ -1,12 +1,3 @@
-> [!WARNING]
-> # ⚠️ 项目已迁移至本仓库
->
-> **【新地址】您当前访问的本仓库即项目新地址，后续所有发布与维护均在此进行。**
->
-> **【旧地址】`AneiangSoft/Aneiang.Pa` 因原账号无法访问已停止维护，请勿再访问或从原仓库获取代码。**
->
-> 若您是从旧地址过来的，欢迎将 Star 与关注迁至此处，感谢支持。
-
 <p align="center">
     <img src="assets/logo.png" alt="Aneiang.Pa" width="600" style="vertical-align:middle;border-radius:8px;">
 </p>
@@ -33,6 +24,14 @@
   <a href="#-生产特性默认开启">生产特性</a> ·
   <a href="README.md">English</a>
 </p>
+
+---
+
+> [!WARNING]
+> ### 项目已迁移至本仓库
+>
+> **【新地址】当前仓库即项目新地址，后续发布与维护均在此进行。**
+> **【旧地址】`AneiangSoft/Aneiang.Pa` 因原账号无法访问已停止维护，请勿再访问或从原仓库获取代码。**
 
 ---
 
