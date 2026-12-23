@@ -1,10 +1,19 @@
+> [!WARNING]
+> # ⚠️ This Project Has Moved to This Repository
+>
+> **[New repo] This repository — the page you are currently on — is the new home of the project. All future releases and maintenance happen here.**
+>
+> **[Old repo] `AneiangSoft/Aneiang.Pa` is no longer maintained due to loss of access to the original account. Please do not visit it or pull code from it.**
+>
+> If you came here from the old address, consider moving your Star and follow over — thank you for your support.
+
 <p align="center">
     <img src="assets/logo.png" alt="Aneiang.Pa" width="600" style="vertical-align:middle;border-radius:8px;">
 </p>
 
 <p align="center">
-  一个基于 .NET 极简、声明式的爬虫库。<br>
-  <strong>一行代码抓数据，一份 YAML 扩平台。</strong>
+  A minimal, declarative .NET web scraping library.<br>
+  <strong>One line to fetch data, one YAML to add a platform.</strong>
 </p>
 
 <p align="center">
@@ -17,17 +26,17 @@
 </p>
 
 <p align="center">
-  <a href="#-一行起步">快速开始</a> ·
-  <a href="#-内置-20-个平台">内置平台</a> ·
-  <a href="#-新增一个平台--0-行-c-代码">自定义 Recipe</a> ·
-  <a href="#-aspnet-core-集成5-行">Web API</a> ·
-  <a href="#-生产特性默认开启">生产特性</a> ·
-  <a href="README.en.md">English</a>
+  <a href="#-hello-world">Quick Start</a> ·
+  <a href="#-20-built-in-platforms">Platforms</a> ·
+  <a href="#-add-a-platform--0-lines-of-c">Custom Recipe</a> ·
+  <a href="#-aspnet-core-integration-5-lines">Web API</a> ·
+  <a href="#-production-defaults">Production</a> ·
+  <a href="README.zh-CN.md">中文</a>
 </p>
 
 ---
 
-## 🚀 一行起步
+## 🚀 Hello World
 
 ```csharp
 using Aneiang.Pa;
@@ -37,7 +46,7 @@ foreach (var item in data.Data)
     Console.WriteLine(item["title"]);
 ```
 
-强类型映射：
+Strongly typed mapping:
 
 ```csharp
 var repos = await Pa.Source("Github.Trending").GetAsync<Repo>();
@@ -50,73 +59,73 @@ public class Repo
 }
 ```
 
-异步流式枚举：
+Async streaming:
 
 ```csharp
 await foreach (var item in Pa.Source("WeiBo").StreamAsync())
     Console.WriteLine(item["title"]);
 ```
 
-单次覆盖选项：
+Per-call overrides:
 
 ```csharp
 var fresh = await Pa.Source("WeiBo")
-    .NoCache()                          // 跳过缓存
-    .NoRetry()                          // 跳过重试
-    .WithTimeout(TimeSpan.FromSeconds(10))  // 自定义超时
-    .WithProxy("http://127.0.0.1:7890")    // 临时代理
+    .NoCache()                              // bypass cache
+    .NoRetry()                              // skip retry
+    .WithTimeout(TimeSpan.FromSeconds(10))  // custom timeout
+    .WithProxy("http://127.0.0.1:7890")     // temporary proxy
     .GetAsync();
 ```
 
 ---
 
-## 📦 安装
+## 📦 Installation
 
 ```bash
-# 主包：核心引擎 + 20 个内置平台（单包搞定 90% 用户）
+# Main package: core engine + 20 built-in platforms (covers 90% of users)
 dotnet add package Aneiang.Pa
 
-# Web API 集成（可选）
+# Web API integration (optional)
 dotnet add package Aneiang.Pa.AspNetCore
 
-# HTTP 强类型客户端 SDK（可选）
+# HTTP client SDK (optional)
 dotnet add package Aneiang.Pa.Client
 ```
 
-| 包 | 说明 |
-|----|------|
-| `Aneiang.Pa` | 核心引擎 + 20 内置 Recipe + 8 中间件 + 4 解析器 |
-| `Aneiang.Pa.AspNetCore` | `app.MapPaApi()` 一行起 REST API |
-| `Aneiang.Pa.Client` | HTTP 强类型客户端，调用远程 Pa API 服务 |
-| `Aneiang.Pa.Abstractions` | 接口与模型（写扩展包时引用） |
+| Package | Description |
+|---------|-------------|
+| `Aneiang.Pa` | Core engine + 20 built-in Recipes + 8 middlewares + 4 parsers |
+| `Aneiang.Pa.AspNetCore` | `app.MapPaApi()` — one line to REST API |
+| `Aneiang.Pa.Client` | HTTP client SDK for calling remote Pa API services |
+| `Aneiang.Pa.Abstractions` | Interfaces & models (for extension packages) |
 
 ---
 
-## ✨ 亮点特性
+## ✨ Features
 
-| 特性 | 说明 |
-|------|------|
-| 🧱 **极简 API** | `Pa.Source("WeiBo").GetAsync()` 一行抓数据 |
-| 📜 **声明式 Recipe** | YAML / Builder DSL / 特性标注，**新增平台 0 行 C# 代码** |
-| 🏭 **内置 20 平台** | 16 个新闻热榜 + 2 个 GitHub + 2 个彩票，开箱即用 |
-| 🛤 **执行管道** | 日志 / 缓存 / 重试 / 熔断 / 超时 / 限流 / 指标 / 追踪 默认开启 |
-| 📊 **可观测性** | `System.Diagnostics.Metrics` + `ActivitySource`，OpenTelemetry 兼容 |
-| 🌐 **代理池** | 轮询/随机 + 健康跟踪 + 连续失败自动禁用 |
-| 🚀 **ASP.NET Core** | `app.MapPaApi()` 一行起 REST API |
-| 🔌 **插件化** | 第三方包通过 `[assembly: PaScraperModule]` 自动发现 |
-| 🤖 **特殊站点** | 抖音 Cookie 自动获取（内置 `DouYinCookieMiddleware`） |
+| Feature | Description |
+|---------|-------------|
+| 🧱 **Minimal API** | `Pa.Source("WeiBo").GetAsync()` — one line to fetch |
+| 📜 **Declarative Recipe** | YAML / Builder DSL / Attributes — **0 lines of C# to add a platform** |
+| 🏭 **20 Built-in Platforms** | 16 news + 2 GitHub + 2 lottery, ready to use |
+| 🛤 **Execution Pipeline** | Logging / Cache / Retry / CircuitBreaker / Timeout / RateLimit / Metrics / Tracing |
+| 📊 **Observability** | `System.Diagnostics.Metrics` + `ActivitySource`, OpenTelemetry compatible |
+| 🌐 **Proxy Pool** | RoundRobin/Random + health tracking + auto-disable on failure |
+| 🚀 **ASP.NET Core** | `app.MapPaApi()` — one line to expose REST API |
+| 🔌 **Plugin Discovery** | `[assembly: PaScraperModule]` for third-party auto-registration |
+| 🤖 **Special Sites** | DouYin Cookie auto-fetch (built-in `DouYinCookieMiddleware`) |
 
 ---
 
-## 🏪 内置 20 个平台
+## 🏪 20 Built-in Platforms
 
-| 分类 | Source | 描述 |
-|------|--------|------|
-| **新闻热榜** | `WeiBo` `ZhiHu` `Bilibili` `BaiDu` `DouYin` `TouTiao` | 微博 / 知乎 / B站 / 百度 / 抖音 / 头条 |
-| | `HuPu` `Tencent` `JueJin` `ThePaper` `DouBan` `IFeng` | 虎扑 / 腾讯 / 掘金 / 澎湃 / 豆瓣 / 凤凰网 |
-| | `Csdn` `CnBlog` `ItHome` `_36kr` | CSDN / 博客园 / IT之家 / 36氪 |
+| Category | Source | Description |
+|----------|--------|-------------|
+| **News** | `WeiBo` `ZhiHu` `Bilibili` `BaiDu` `DouYin` `TouTiao` | Weibo / Zhihu / Bilibili / Baidu / Douyin / Toutiao |
+| | `HuPu` `Tencent` `JueJin` `ThePaper` `DouBan` `IFeng` | Hupu / Tencent / Juejin / ThePaper / Douban / IFeng |
+| | `Csdn` `CnBlog` `ItHome` `_36kr` | CSDN / CnBlog / ItHome / 36kr |
 | **GitHub** | `Github.Trending` `Github.Releases` | GitHub Trending / dotnet/runtime Releases |
-| **彩票** | `Lottery.SSQ` `Lottery.DLT` | 双色球 / 大乐透 |
+| **Lottery** | `Lottery.SSQ` `Lottery.DLT` | Welfare / Sport Lottery |
 
 ```csharp
 foreach (var r in Pa.Sources())
@@ -125,42 +134,42 @@ foreach (var r in Pa.Sources())
 
 ---
 
-## 📜 新增一个平台 — 0 行 C# 代码
+## 📜 Add a Platform — 0 Lines of C#
 
-`recipes/news/cnbeta.yaml`：
+`recipes/news/hackernews.yaml`:
 
 ```yaml
-name: CnBeta
+name: HackerNews
 category: News
-display_name: CnBeta 头条
+display_name: Hacker News
 fetch:
-  url: https://www.cnbeta.com.tw/
+  url: https://news.ycombinator.com/
 parse:
   type: html
-  container: ".items-area .item"
+  container: "tr.athing"
   fields:
-    title:  { selector: "h2 a", trim: true }
-    url:    { selector: "h2 a", attr: href }
-    desc:   { selector: ".desc" }
+    title:  { selector: "span.titleline a", trim: true }
+    url:    { selector: "span.titleline a", attr: href }
+    rank:   { selector: "span.rank" }
 ```
 
 ```csharp
 Pa.Configure(c => c.UseRecipesFolder("./recipes"));
-var data = await Pa.Source("CnBeta").GetAsync();
+var data = await Pa.Source("HackerNews").GetAsync();
 ```
 
 ---
 
-## 🛠 四种 Recipe 来源
+## 🛠 Four Recipe Sources
 
-| 方式 | 适用场景 | 写法 |
-|------|----------|------|
-| **内置 YAML** | 开箱即用 | 20 个平台已嵌入 dll |
-| **外部 YAML/JSON** | 配置外置，社区共享 | `Pa.Configure(c => c.UseRecipesFolder(...))` |
-| **Builder DSL** | 动态构造、运行时定义 | `Pa.Define("Name", b => b.Get(...).ParseHtml(...))` |
-| **特性标注** | 强类型、IDE 友好 | `[Recipe][Get][Container][Selector]` 标注类 |
+| Source | Use Case | How |
+|--------|----------|-----|
+| **Built-in YAML** | Out-of-box | 20 platforms embedded in DLL |
+| **External YAML/JSON** | Config-driven, community sharing | `Pa.Configure(c => c.UseRecipesFolder(...))` |
+| **Builder DSL** | Dynamic, runtime definition | `Pa.Define("Name", b => b.Get(...).ParseHtml(...))` |
+| **Attributes** | Strongly typed, IDE friendly | `[Recipe][Get][Container][Selector]` annotated class |
 
-### Builder DSL 示例
+### Builder DSL Example
 
 ```csharp
 Pa.Define("MyAPI", b => b
@@ -175,7 +184,7 @@ Pa.Define("MyAPI", b => b
 var data = await Pa.Source("MyAPI").WithPaging(1, 30).GetAsync();
 ```
 
-### 特性标注示例
+### Attribute Example
 
 ```csharp
 [Recipe("MyTrending", Category = "Tech")]
@@ -194,29 +203,29 @@ var data = await Pa.Source("MyTrending").GetAsync<Repo>();
 
 ---
 
-## 🛡 生产特性默认开启
+## 🛡 Production Defaults
 
-| 中间件 | 默认行为 | 关闭/调整 |
-|--------|----------|-----------|
-| Logging | `ILogger<>` 注入 | 不注入即空日志 |
+| Middleware | Default | Override |
+|-----------|---------|----------|
+| Logging | `ILogger<>` injected | No injection = no-op |
 | Metrics | Meter `Aneiang.Pa` | `Pa.Configure(c => c.Options.EnableMetrics = false)` |
-| Tracing | ActivitySource `Aneiang.Pa` | 同上 `EnableTracing` |
-| Cache | Memory 5min | `.NoCache()` 单次跳过 |
-| Retry | 3 次指数退避 | `.NoRetry()` 单次跳过 |
+| Tracing | ActivitySource `Aneiang.Pa` | Same `EnableTracing` |
+| Cache | Memory 5min | `.NoCache()` per call |
+| Retry | 3 attempts, exponential backoff | `.NoRetry()` per call |
 | Timeout | 30s | `.WithTimeout(TimeSpan)` |
-| RateLimit | 不启用 | 显式开启 + 配置 |
-| CircuitBreaker | 5 次失败熔断 60s | 自动 |
-| DouYinCookie | 抖音 Cookie 自动获取 | 仅对 `DouYin` 生效 |
+| RateLimit | Disabled | Enable + configure |
+| CircuitBreaker | 5 failures → 60s break | Automatic |
+| DouYinCookie | Auto-fetch DouYin cookie | Only for `DouYin` recipe |
 
-### 管道执行顺序
+### Pipeline Order
 
 ```
-请求 → Logging → Metrics → Tracing → Cache → RateLimit → CircuitBreaker → Retry → Timeout → DouYinCookie → Fetch → Parse → 响应
+Request → Logging → Metrics → Tracing → Cache → RateLimit → CircuitBreaker → Retry → Timeout → DouYinCookie → Fetch → Parse → Response
 ```
 
 ---
 
-## 🚀 ASP.NET Core 集成（5 行）
+## 🚀 ASP.NET Core Integration (5 lines)
 
 ```csharp
 using Aneiang.Pa.AspNetCore;
@@ -229,29 +238,29 @@ app.MapPaApi();
 app.Run();
 ```
 
-自动暴露：
+Exposes:
 
-| 端点 | 说明 |
-|------|------|
-| `GET /api/pa/sources` | 列出所有 source |
-| `GET /api/pa/source/{name}?noCache=1` | 抓取数据 |
-| `GET /api/pa/health` | 健康检查 |
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/pa/sources` | List all sources |
+| `GET /api/pa/source/{name}?noCache=1` | Fetch data |
+| `GET /api/pa/health` | Health check |
 
 ---
 
-## 🤖 特殊站点处理
+## 🤖 Special Site Handling
 
-### 抖音热搜
+### DouYin (TikTok China)
 
-抖音接口需要先访问 `login.douyin.com` 获取 Cookie，否则 403。Aneiang.Pa **内置 `DouYinCookieMiddleware`** 自动处理：
+DouYin's API requires visiting `login.douyin.com` first to get a Cookie, otherwise 403. Aneiang.Pa has a **built-in `DouYinCookieMiddleware`** that handles this automatically:
 
 ```csharp
-var data = await Pa.Source("DouYin").GetAsync();  // 零配置
+var data = await Pa.Source("DouYin").GetAsync();  // zero config
 ```
 
-### 自定义中间件
+### Custom Middleware
 
-其他需要特殊处理的站点（签名、Token、登录态等），写一个中间件即可：
+For other sites requiring special handling (signatures, tokens, sessions, etc.), write a middleware:
 
 ```csharp
 public class MyAuthMiddleware : IScrapeMiddleware
@@ -270,7 +279,7 @@ public class MyAuthMiddleware : IScrapeMiddleware
 Pa.Configure(c => c.UseMiddleware(new MyAuthMiddleware()));
 ```
 
-Recipe 中用 `{token}` 占位：
+Use `{token}` placeholder in Recipe:
 
 ```yaml
 headers:
@@ -279,71 +288,71 @@ headers:
 
 ---
 
-## 📁 项目结构
+## 📁 Project Structure
 
 ```
 src/
-├── Aneiang.Pa.Abstractions/    ← 接口与模型（独立包）
-├── Aneiang.Pa/                 ← 核心引擎 + 20 内置 YAML + 8 中间件
-├── Aneiang.Pa.AspNetCore/      ← MapPaApi() 一行集成
-└── Aneiang.Pa.Client/          ← HTTP 强类型客户端
+├── Aneiang.Pa.Abstractions/    ← Interfaces & models (standalone package)
+├── Aneiang.Pa/                 ← Core engine + 20 built-in YAML + 8 middlewares
+├── Aneiang.Pa.AspNetCore/      ← MapPaApi() one-line integration
+└── Aneiang.Pa.Client/          ← HTTP client SDK
 
 samples/
-├── 01-hello-world/             ← 全能力展示 Demo
-├── 02-custom-recipe/           ← 自定义 Recipe 三种方式
-├── 03-asp-net-core/            ← Web API 集成
-└── 04-douyin-demo/             ← 抖音热搜（特殊站点）
+├── 01-hello-world/             ← Full capability demo
+├── 02-custom-recipe/           ← Three ways to define custom Recipe
+├── 03-asp-net-core/            ← Web API integration
+└── 04-douyin-demo/             ← DouYin (special site handling)
 
 tests/
-└── Aneiang.Pa.Tests/           ← 15 个单元测试
+└── Aneiang.Pa.Tests/           ← 15 unit tests
 ```
 
 ---
 
-## 📊 可观测性
+## 📊 Observability
 
-Aneiang.Pa 自动产生结构化日志、Metrics 和 Tracing，可直接对接 Grafana + Prometheus + Jaeger：
+Aneiang.Pa automatically produces structured logs, Metrics, and Tracing — compatible with Grafana + Prometheus + Jaeger:
 
-| 指标 | 类型 | 标签 |
-|------|------|------|
+| Metric | Type | Labels |
+|--------|------|--------|
 | `pa_scrape_total` | Counter | name, category, status |
 | `pa_scrape_duration_seconds` | Histogram | name, category |
 | `pa_scrape_items_total` | Counter | name, category |
 
 ```csharp
-// 用户代码
+// User code
 var data = await Pa.Source("WeiBo").GetAsync();
 
-// 框架自动：
-// - 日志: [Pa] Start WeiBo / [Pa] OK WeiBo Items=50 Elapsed=842ms
-// - 指标: pa_scrape_total{name="WeiBo",status="ok"} +1
-// - 追踪: Activity "Pa WeiBo" with duration
+// Framework auto-produces:
+// - Log:    [Pa] Start WeiBo / [Pa] OK WeiBo Items=50 Elapsed=842ms
+// - Metric: pa_scrape_total{name="WeiBo",status="ok"} +1
+// - Trace:  Activity "Pa WeiBo" with duration
 ```
 
 ---
 
-## ⚠️ 免责声明
+## ⚠️ Disclaimer
 
-> **建议抓取间隔 ≥ 5 分钟**，避免频繁抓取导致 IP 被封禁。
+> **Recommended scraping interval ≥ 5 minutes** to avoid IP blocking.
 >
-> **爬取的数据仅限用于个人学习、研究或公益目的。不得用于商业售卖、攻击他人或任何非法活动，否则需自行承担法律责任。**
+> **Scraped data is for personal learning, research, or public welfare only. Commercial sale, attacks, or any illegal activities are strictly prohibited.**
 
 ---
 
-## 🤝 贡献
+## 🤝 Contributing
 
-- 欢迎 PR / Issue，尤其是新增平台 Recipe（YAML 即可，无需 C#）
-- 提交前请保持代码风格一致，并附带简要说明和必要的测试
-- 如果希望在 NuGet 包中发布你新增的平台，请在 Issue 先讨论方案
+- PRs and Issues are welcome, especially for new platform Recipes (YAML only, no C# required)
+- Please maintain consistent code style and include brief descriptions and necessary tests
+- If you wish to publish your new platform in the NuGet package, please discuss the approach in an Issue first
 
-### 贡献 Recipe 只需 3 步
+### Contributing a Recipe in 3 Steps
 
-1. 在 `recipes/` 目录新建 `.yaml` 文件
-2. 填写 `name` / `fetch` / `parse` 三个部分
-3. 提交 PR
+1. Create a `.yaml` file in the `recipes/` directory
+2. Fill in `name` / `fetch` / `parse` sections
+3. Submit a PR
 
 ---
 
-## 📄 许可证
+## 📄 License
 
-Aneiang.Pa 采用 [MIT 许可证](LICENSE)。
+Aneiang.Pa is licensed under the [MIT License](LICENSE).
