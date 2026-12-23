@@ -1,12 +1,3 @@
-> [!WARNING]
-> # ⚠️ This Project Has Moved to This Repository
->
-> **[New repo] This repository — the page you are currently on — is the new home of the project. All future releases and maintenance happen here.**
->
-> **[Old repo] `AneiangSoft/Aneiang.Pa` is no longer maintained due to loss of access to the original account. Please do not visit it or pull code from it.**
->
-> If you came here from the old address, consider moving your Star and follow over — thank you for your support.
-
 <p align="center">
     <img src="assets/logo.png" alt="Aneiang.Pa" width="600" style="vertical-align:middle;border-radius:8px;">
 </p>
@@ -33,6 +24,14 @@
   <a href="#-production-defaults">Production</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
+
+---
+
+> [!WARNING]
+> ### This Project Has Moved to This Repository
+>
+> **[New repo] This repository is now the project's home. All future releases and maintenance happen here.**
+> **[Old repo] `AneiangSoft/Aneiang.Pa` is no longer maintained due to loss of access to the original account. Please do not visit it or pull code from it.**
 
 ---
 
